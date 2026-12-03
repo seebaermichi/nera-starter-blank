@@ -1,10 +1,9 @@
-import { describe, it, expect } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { describe, expect, it } from 'vitest'
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf-8'))
+const ROOT = path.resolve(import.meta.dirname, '..')
+const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf-8'))
 
 // What `nera new --starter` copies into a site (nera-cli/src/starter.js).
 const STARTER_ENTRIES = ['pages', 'config', 'theme', 'assets', 'plugins', '.neraignore']
@@ -39,12 +38,12 @@ describe('package.json starter contract', () => {
     })
 
     it('ships exactly the starter folders that exist, plus the changelog', () => {
-        const existing = STARTER_ENTRIES.filter((e) => fs.existsSync(path.join(root, e)))
+        const existing = STARTER_ENTRIES.filter((e) => fs.existsSync(path.join(ROOT, e)))
         expect([...pkg.files].sort()).toEqual([...existing, 'CHANGELOG.md'].sort())
     })
 
     it('uses no theme', () => {
-        const app = fs.readFileSync(path.join(root, 'config', 'app.yaml'), 'utf-8')
+        const app = fs.readFileSync(path.join(ROOT, 'config', 'app.yaml'), 'utf-8')
         expect(app).not.toMatch(/^theme:/m)
     })
 })
