@@ -30,6 +30,13 @@ gets its own `translations:` entry to translate.
   linking the imprint and privacy pages
 - `theme/views/pages/default.pug` — the page view
 
+## Development
+
+```bash
+npx vitest run   # scaffolds sites from this repo and builds them with the real CLI
+npm run lint     # nera-stan: code, Pug and structure
+```
+
 ## Requirements
 
 - `@nera-static/nera` 1.11.0 or later
