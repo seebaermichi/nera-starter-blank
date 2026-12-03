@@ -4,8 +4,9 @@
     "description": "The smallest Nera starter: a home page, imprint and privacy placeholders, and one accessible layout. No theme, no plugins, no JavaScript.",
     "type": "module",
     "scripts": {
-        "lint": "eslint .",
-        "test": "vitest",
+        "lint": "nera-stan",
+        "test": "vitest run",
+        "test:watch": "vitest",
         "prepare": "husky"
     },
     "files": [
@@ -20,12 +21,6 @@
         "static-site-generator",
         "starter"
     ],
-    "nera": {
-        "starter": {
-            "label": "Blank",
-            "description": "The smallest Nera starter: a home page, imprint and privacy placeholders, and one accessible layout. No theme, no plugins, no JavaScript."
-        }
-    },
     "author": "Michael Becker",
     "license": "MIT",
     "repository": {
@@ -42,10 +37,22 @@
     "engines": {
         "node": ">=22.12.0"
     },
+    "nera": {
+        "starter": {
+            "label": "Blank",
+            "description": "The smallest Nera starter: a home page, imprint and privacy placeholders, and one accessible layout. No theme, no plugins, no JavaScript."
+        }
+    },
     "devDependencies": {
-        "@nera-static/nera": "^1.11.0",
-        "eslint": "^10.12.0",
+        "@nera-static/nera": "^1.31.0",
+        "@nera-static/stan": "^1.3.0",
+        "@nera-static/test-utils": "^1.1.0",
         "husky": "^9.1.7",
         "vitest": "^5.0.3"
+    },
+    "nera-stan": {
+        "skip": {
+            "nera/test-helpers": "temporary: the next commit moves the scaffold tests onto @nera-static/test-utils"
+        }
     }
 }
